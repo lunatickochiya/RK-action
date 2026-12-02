@@ -328,7 +328,7 @@ package/kochiya/               # 本地软件包（autoset 等），构建时拷
 openwrt-2512-rk/               # 6.6 需要套在源码树上的补丁/资源
 openwrt-2512-618-rk/           # 6.18 需要套在源码树上的补丁/资源
   bcmfullcone/                 # 全锥 NAT（6.6 用 hack-6.6；6.18 用 hack-6.18）
-  mypatch-core/                # 通用补丁（ccache liblzo、strace 等；构建时会并入 BBR v3）
+  mypatch-core/                # 通用补丁（ccache liblzo 等；构建时会并入 BBR v3）
   mypatch-core-66/             # 6.6 内核专用补丁（mypatch-bbr-v3，TRY_BBR_V3=1 时拷进 mypatch-core）
   mypatch-core-618/            # 6.18 内核专用补丁（BBRv3 + iproute2 ss）
   mypatch-custom-rockchip-{iptables,nftables}/  # rockchip 定制（fullcone 目标、dnsmasq 默认值）
@@ -345,7 +345,7 @@ openwrt-2512-618-rk/           # 6.18 需要套在源码树上的补丁/资源
 - `feeds-luci-patch` / `feeds-packages-patch`：25.12 feeds 适配版（含 luci 25.10 适配、tailscale 1.102.3、sstp-client、ffmpeg、miniupnp 修复等）
 - `feeds-packages-replace`（golang，`GO_DEFAULT_VERSION:=1.27`）与 `feeds-replace`（luci-lib-docker collection）
   在 feeds 更新后整目录替换/回填，见工作流的 "更新 & 安装 feeds"
-- `mypatch-core` 只保留与平台无关的补丁（ccache liblzo、strace）；IPQ 板级补丁和 24.10 专用补丁未移植
+- `mypatch-core` 只保留与平台无关的补丁（ccache liblzo 等）；IPQ 板级补丁和 24.10 专用补丁未移植
 - `mypatch-core-66/mypatch-bbr-v3`：BBR v3（6.6），`TRY_BBR_V3=1` 时在构建期并入 `mypatch-core`
 - `mypatch-core-618/mypatch-bbr-v3`：BBR v3（6.18，取自 PON 分支的 `hack-6.18/951-net-tcp-bbr3-support.patch`，
   已验证可干净应用到 linux-6.18.52）＋ iproute2 `ss` BBRv3 显示补丁
