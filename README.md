@@ -63,9 +63,9 @@
 > `luci-app-syncthing` 与 `syncthing` 都会安装 `/etc/config/syncthing`。构建时
 > `core.sh fix_lunatic7_syncthing` 会自动删除 LuCI 端的副本和 conffiles 声明，
 > 保留 `syncthing` 包的完整配置，避免 package/install 的 overwrite 报错。
-> `openwrt-25.12-6.18-rk-dev` 已升级到 Linux 6.18.60，`mypatch-bbr-v3` 的
-> BBR v3 补丁已按 6.18.60 重新生成；dev 通道可以正常使用 `TRY_BBR_V3=1`。
-> 稳定通道继续使用 6.18.56 的旧补丁，两者互不影响。
+> `openwrt-25.12-6.18-rk-dev` 已升级到 Linux 6.18.66，`mypatch-bbr-v3` 的
+> BBR v3 补丁已按 6.18.66 重新 rebase；stable/dev 两个通道共用同一份补丁，
+> 都可以正常使用 `TRY_BBR_V3=1`。
 
 ## 缓存（tools / toolchain / ccache）
 
@@ -348,7 +348,7 @@ openwrt-2512-618-rk/           # 6.18 需要套在源码树上的补丁/资源
 - `mypatch-core` 只保留与平台无关的补丁（ccache liblzo 等）；IPQ 板级补丁和 24.10 专用补丁未移植
 - `mypatch-core-66/mypatch-bbr-v3`：BBR v3（6.6），`TRY_BBR_V3=1` 时在构建期并入 `mypatch-core`
 - `mypatch-core-618/mypatch-bbr-v3`：BBR v3（6.18，取自 PON 分支的 `hack-6.18/951-net-tcp-bbr3-support.patch`，
-  已验证可干净应用到 linux-6.18.52）＋ iproute2 `ss` BBRv3 显示补丁
+  已验证可干净应用到 linux-6.18.66）＋ iproute2 `ss` BBRv3 显示补丁
 - rockchip 专用目录保留：`bcmfullcone`、`mypatch-custom-rockchip-*`、`package-for-openwrt-2512-*-rk`
 - 6.18 的 `bcmfullcone` 使用与 6.12 相同的内核 hunks，只是放进 `hack-6.18`（已用 6.18.52 源码验证）
 - SFE/TurboACC 用固定的 turboacc commit 取包（不再跟随浮动分支），按 `KERNEL_VERSION`

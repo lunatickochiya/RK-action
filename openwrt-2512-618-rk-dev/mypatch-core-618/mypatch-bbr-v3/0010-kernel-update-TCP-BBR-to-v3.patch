@@ -2,19 +2,19 @@ diff --git a/target/linux/generic/hack-6.18/951-net-tcp-bbr3-support.patch b/tar
 new file mode 100644
 --- /dev/null
 +++ b/target/linux/generic/hack-6.18/951-net-tcp-bbr3-support.patch
-@@ -0,0 +1,4656 @@
+@@ -0,0 +1,4657 @@
 +From: PonWrt Project
 +Date: Sat, 31 Oct 2026 00:00:00 +0800
-+Subject: [PATCH] net-tcp: add BBRv3 congestion control support (6.18.60 rebase)
++Subject: [PATCH] net-tcp: add BBRv3 congestion control support (6.18.66 rebase)
 +
-+Backport Google TCP BBRv3 for Linux 6.18.60. The BBR congestion control
++Backport Google TCP BBRv3 for Linux 6.18.66. The BBR congestion control
 +module (tcp_bbr) is upgraded to v3 and registers under the existing
 +"bbr" algorithm name. The legacy BBRv1 implementation is kept available
 +as a separate tcp_bbr1 module ("bbr1", CONFIG_TCP_CONG_BBR1) for
 +testing and fallback purposes.
 +
-+This version is rebased onto Linux 6.18.60. The TCP timer/MPTCP
-+prerequisites that 6.18.60 already carries are omitted; only the BBRv3
++This version is rebased onto Linux 6.18.66. The TCP timer/MPTCP
++prerequisites that 6.18.66 already carries are omitted; only the BBRv3
 +specific changes remain.
 +
 +Based on the mainline BBRv3 backport maintained at
@@ -430,10 +430,11 @@ new file mode 100644
 +index 56e7e7e..625edfa 100644
 +--- a/net/ipv4/tcp.c
 ++++ b/net/ipv4/tcp.c
-+@@ -3468,6 +3468,7 @@ int tcp_disconnect(struct sock *sk, int flags)
++@@ -3477,7 +3477,8 @@ int tcp_disconnect(struct sock *sk, int flags)
 + 	tp->rx_opt.dsack = 0;
 + 	tp->rx_opt.num_sacks = 0;
 + 	tp->rcv_ooopack = 0;
++ 	tp->rcv_collapse_credit = 0;
 ++	tp->fast_ack_mode = 0;
 + 
 + 
